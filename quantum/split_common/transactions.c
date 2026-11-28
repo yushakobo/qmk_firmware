@@ -515,6 +515,15 @@ static void rgblight_handlers_slave(matrix_row_t master_matrix[], matrix_row_t s
     split_shmem->rgblight_sync.status.change_flags = 0;
     split_shared_memory_unlock();
 
+    if (rgblight_sync.status.change_flags == 0) {
+        // The master resends the full state periodically without change flags.
+        // Apply it when it differs, so a lost initial sync does not leave this
+        // half on its own EEPROM state.
+        if (rgblight_sync.config.enable != rgblight_is_enabled() || rgblight_sync.config.mode != rgblight_get_mode() || rgblight_sync.config.hue != rgblight_get_hue() || rgblight_sync.config.sat != rgblight_get_sat() || rgblight_sync.config.val != rgblight_get_val()) {
+            rgblight_sync.status.change_flags = RGBLIGHT_STATUS_CHANGE_MODE | RGBLIGHT_STATUS_CHANGE_HSVS;
+        }
+    }
+
     if (rgblight_sync.status.change_flags != 0) {
         rgblight_update_sync(&rgblight_sync, false);
     }
