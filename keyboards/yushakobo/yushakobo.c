@@ -3,12 +3,12 @@
 
 // yushakobo 配下の全キーボード共通の Secure トリガ。
 //
-// 固定した物理位置を長押しすると解除要求を出し、続けて SECURE_UNLOCK_SEQUENCE の
-// 位置を押すと解除される。解除中は VIA/Remap のマトリクス状態取得が許可され、
-// SECURE_IDLE_TIMEOUT の経過で自動的に再ロックされる。
+// 2つの固定物理位置を同時に押し続けると解除/ロックをトグルする。解除中は
+// VIA/Remap のマトリクス状態取得が許可され、SECURE_IDLE_TIMEOUT の経過で
+// 自動的に再ロックされる。
 //
 // 座標で判定するため、VIA/Remap でキーコードを書き換えても解除操作は失われない。
-// なお長押し中はそのキー本来の動作も実行される（押下を抑止しない）。
+// なお同時押し中はその2キー本来の動作も実行される（押下を抑止しない）。
 
 #include "quantum.h"
 
@@ -16,30 +16,51 @@
 
 #    include "secure.h"
 
-static uint32_t trigger_hold_start = 0;
-static bool     trigger_held       = false;
-static bool     trigger_fired      = false;
+// 機種別 config.h で上書きされない場合の既定値。
+// 全キーボードに存在する座標のみを使う。
+#    ifndef YUSHAKOBO_SECURE_CHORD_ROW_A
+#        define YUSHAKOBO_SECURE_CHORD_ROW_A 0
+#    endif
+#    ifndef YUSHAKOBO_SECURE_CHORD_COL_A
+#        define YUSHAKOBO_SECURE_CHORD_COL_A 0
+#    endif
+#    ifndef YUSHAKOBO_SECURE_CHORD_ROW_B
+#        define YUSHAKOBO_SECURE_CHORD_ROW_B 0
+#    endif
+#    ifndef YUSHAKOBO_SECURE_CHORD_COL_B
+#        define YUSHAKOBO_SECURE_CHORD_COL_B 1
+#    endif
+#    ifndef YUSHAKOBO_SECURE_CHORD_HOLD_MS
+#        define YUSHAKOBO_SECURE_CHORD_HOLD_MS 500
+#    endif
+
+static uint32_t chord_hold_start = 0;
+static bool     chord_held       = false;
+static bool     chord_fired      = false;
 
 void matrix_scan_kb(void) {
-    bool held = matrix_is_on(YUSHAKOBO_SECURE_TRIGGER_ROW, YUSHAKOBO_SECURE_TRIGGER_COL);
+    // Secure の状態は master の VIA が参照するため、master だけで判定する。
+    if (is_keyboard_master()) {
+        bool chord = matrix_is_on(YUSHAKOBO_SECURE_CHORD_ROW_A, YUSHAKOBO_SECURE_CHORD_COL_A) && matrix_is_on(YUSHAKOBO_SECURE_CHORD_ROW_B, YUSHAKOBO_SECURE_CHORD_COL_B);
 
-    if (held && !trigger_held) {
-        trigger_hold_start = timer_read32();
-        trigger_fired      = false;
-    }
-
-    if (held && !trigger_fired && timer_elapsed32(trigger_hold_start) >= YUSHAKOBO_SECURE_TRIGGER_HOLD_MS) {
-        trigger_fired = true;
-
-        if (secure_is_locked()) {
-            secure_request_unlock();
-        } else {
-            // 解除中・解除待ちからの長押しは即ロック（トグル）
-            secure_lock();
+        if (chord && !chord_held) {
+            chord_hold_start = timer_read32();
+            chord_fired      = false;
         }
-    }
 
-    trigger_held = held;
+        if (chord && !chord_fired && timer_elapsed32(chord_hold_start) >= YUSHAKOBO_SECURE_CHORD_HOLD_MS) {
+            chord_fired = true;
+
+            if (secure_is_locked()) {
+                secure_unlock();
+            } else {
+                // 解除中・解除待ちからの同時押しは即ロック（トグル）
+                secure_lock();
+            }
+        }
+
+        chord_held = chord;
+    }
 
     matrix_scan_user();
 }

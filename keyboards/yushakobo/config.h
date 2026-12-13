@@ -22,13 +22,5 @@
 #    define SECURE_IDLE_TIMEOUT 120000
 #endif
 
-// 解除要求トリガ: 固定物理位置の長押し
-#ifndef YUSHAKOBO_SECURE_TRIGGER_ROW
-#    define YUSHAKOBO_SECURE_TRIGGER_ROW 0
-#endif
-#ifndef YUSHAKOBO_SECURE_TRIGGER_COL
-#    define YUSHAKOBO_SECURE_TRIGGER_COL 0
-#endif
-#ifndef YUSHAKOBO_SECURE_TRIGGER_HOLD_MS
-#    define YUSHAKOBO_SECURE_TRIGGER_HOLD_MS 1500
-#endif
+// 解除要求トリガ: 2キー同時ホールド。
+// 既定値は yushakobo.c に置き、機種ごとに config.h で上書きする。
