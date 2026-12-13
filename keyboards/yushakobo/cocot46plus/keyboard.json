@@ -11,30 +11,36 @@
         "rgb"
     ],
     "usb": {
-        "device_version": "1.0.0",
-        "pid": "0x4600",
-        "vid": "0x4600"
+        "device_version": "0.0.1",
+        "pid": "0x0003",
+        "vid": "0x1727"
     },
-    "development_board": "promicro_rp2040",
+    "development_board": "promicro",
     "matrix_pins": {
         "cols": [
-            "GP29",
-            "GP28",
-            "GP27",
-            "GP26",
-            "GP22",
-            "GP20"
+            "F4",
+            "F5",
+            "F6",
+            "F7",
+            "B1",
+            "B3"
         ],
         "rows": [
-            "GP4",
-            "GP5",
-            "GP6",
-            "GP7",
+            "D4",
+            "C6",
+            "D7",
+            "E6",
             "NO_PIN"
         ]
     },
     "build": {
         "lto": true
+    },
+    "qmk": {
+        "locking": {
+            "enabled": false,
+            "resync": false
+        }
     },
     "features": {
         "bootmagic": true,
@@ -46,26 +52,26 @@
         "rgblight": true
     },
     "ws2812": {
-        "pin": "GP21",
-        "driver": "vendor"
+        "pin": "B6"
     },
     "encoder": {
         "rotary": [
             {
-                "pin_a": "GP0",
-                "pin_b": "GP1"
+                "pin_a": "D3",
+                "pin_b": "D2",
+                "resolution": 4
             }
         ]
     },
     "rgblight": {
         "led_count": 12,
         "animations": {
-            "breathing": true,
+            "breathing": false,
             "rainbow_mood": true,
             "rainbow_swirl": true,
-            "snake": true,
+            "snake": false,
             "static_gradient": true,
-            "twinkle": true
+            "twinkle": false
         },
         "hue_steps": 10,
         "max_brightness": 120

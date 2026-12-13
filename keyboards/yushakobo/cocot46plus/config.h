@@ -17,17 +17,15 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.
 
 #pragma once
 
-// These do not seem to have keyboard.json support yet.
-#define ADNS5050_SCLK_PIN         GP23
-#define ADNS5050_SDIO_PIN         GP8
-#define ADNS5050_CS_PIN           GP9
-
-#define I2C1_SDA_PIN GP2
-#define I2C1_SCL_PIN GP3
+#define DYNAMIC_KEYMAP_LAYER_COUNT 7
 
 /* key matrix size */
 #define MATRIX_ROWS 10
 #define MATRIX_COLS 6
+
+#define ADNS5050_SCLK_PIN B2
+#define ADNS5050_SDIO_PIN B4
+#define ADNS5050_CS_PIN B5
 
 #define POINTING_DEVICE_ROTATION_180
 #define OLED_FONT_H "keyboards/yushakobo/cocot46plus/glcdfont.c"
