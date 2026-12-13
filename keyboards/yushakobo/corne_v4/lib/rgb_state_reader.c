@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: GPL-2.0-or-later
+
 #ifdef RGBLIGHT_ENABLE
 
 #include <stdio.h>

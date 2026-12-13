@@ -53,8 +53,7 @@
         },
         "led_count": 1,
         "max_brightness": 50,
-        "pin": "D4",
-        "saturation_steps": 17
+        "pin": "D4"
     },
     "usb": {
         "max_power": 100,

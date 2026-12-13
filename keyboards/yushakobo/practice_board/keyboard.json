@@ -4,9 +4,6 @@
     "maintainer": "yushakobo",
     "bootloader": "caterina",
     "diode_direction": "COL2ROW",
-    "dynamic_keymap": {
-        "layer_count": 4
-    },
     "encoder": {
         "rotary": [
             {
@@ -17,15 +14,11 @@
     },
     "features": {
         "bootmagic": true,
-        "command": false,
-        "console": false,
         "encoder": true,
-        "encoder_map": true,
         "extrakey": true,
         "mousekey": true,
         "nkro": true,
-        "rgblight": true,
-        "via": true
+        "rgblight": true
     },
     "matrix_pins": {
         "cols": [
@@ -61,7 +54,6 @@
         "led_count": 4
     },
     "ws2812": {
-        "driver": "bitbang",
         "pin": "D3"
     },
     "layouts": {

@@ -1,20 +1,18 @@
 # practice_board
 
-![practice_board](imgur.com image replace me!)
-
-*A short description of the keyboard/project*
+A 3x3 macropad for practicing soldering.
 
 * Keyboard Maintainer: [yushakobo](https://github.com/yushakobo)
-* Hardware Supported: *The PCBs, controllers supported*
-* Hardware Availability: *Links to where you can find this hardware*
+* Hardware Supported: Practice Board PCB, Pro Micro (ATmega32U4)
+* Hardware Availability: https://shop.yushakobo.jp/products/practice-board
 
 Make example for this keyboard (after setting up your build environment):
 
-    make practice_board:default
+    qmk compile -kb yushakobo/practice_board -km default
 
 Flashing example for this keyboard:
 
-    make practice_board:default:flash
+    qmk flash -kb yushakobo/practice_board -km default
 
 See the [build environment setup](https://docs.qmk.fm/#/getting_started_build_tools) and the [make instructions](https://docs.qmk.fm/#/getting_started_make_guide) for more information. Brand new to QMK? Start with our [Complete Newbs Guide](https://docs.qmk.fm/#/newbs).
 
