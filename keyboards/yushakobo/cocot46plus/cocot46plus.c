@@ -62,7 +62,17 @@ int8_t angle_array[] = COCOT_ROTATION_ANGLE;
 bool     BurstState        = false;  // init burst state for Trackball module
 uint16_t MotionStart       = 0;      // Timer for accel, 0 is resting state
 
+// A missing ADNS-5050 leaves SDIO floating. The burst read can then return
+// -1/-1, which POINTING_DEVICE_ROTATION_180 turns into a constant +1/+1 report.
+static bool sensor_available = true;
+
 void pointing_device_init_kb(void) {
+    // Current QMK already stops the pointing device when the driver init fails,
+    // but checking here keeps the keyboard safe on cores without that handling.
+    sensor_available = adns5050_check_signature();
+    if (!sensor_available) {
+        return;
+    }
     // set the CPI.
     pointing_device_set_cpi(cpi_array[cocot_config.cpi_idx]);
     // Configure ADNS5050 sensor hardware
@@ -70,6 +80,15 @@ void pointing_device_init_kb(void) {
 }
 
 report_mouse_t pointing_device_task_kb(report_mouse_t mouse_report) {
+    if (!sensor_available) {
+        // Keep mouse buttons working while suppressing sensor-derived movement.
+        mouse_report.x = 0;
+        mouse_report.y = 0;
+        mouse_report.h = 0;
+        mouse_report.v = 0;
+        return pointing_device_task_user(mouse_report);
+    }
+
     static float x_accumulator = 0.0;
     static float y_accumulator = 0.0;
     static float prev_x = 0.0, prev_y = 0.0;
