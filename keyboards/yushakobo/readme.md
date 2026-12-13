@@ -68,8 +68,11 @@ qmk flash -kb yushakobo/<target> -km default
 
 ## 共通設定
 
-`keyboards/yushakobo/rules.mk` で、配下の全キーボードに `SECURE_ENABLE=yes` を適用しています。
+`keyboards/yushakobo/rules.mk` で、配下の全キーボードに `SECURE_ENABLE=yes` と `VIA_ENABLE=yes` を適用しています。
 `config.h` の解除シーケンスとタイムアウトは、キーボード側で上書きできます。
+
+`keymaps/via` は QMK の `.gitignore` 対象で、このリポジトリでは追跡しません。
+VIA/Remap は `default` キーマップと動的キーマップで動作します。
 
 ## 上流との関係
 
